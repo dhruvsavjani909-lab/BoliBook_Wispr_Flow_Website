@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f5ef" />
+  <title>BoliBook — your shop, in your words</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="BoliBook home"><span class="brand-mark">ब</span><span>BoliBook</span></a>
+      <div class="shop-switch"><div class="shop-avatar">S</div><div><strong>Sharma General Store</strong><small>Ahmedabad, Gujarat</small></div><span class="chevron">⌄</span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-item active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-item" href="#transactions"><span class="nav-icon">↕</span> Transactions</a>
+        <a class="nav-item" href="#customers"><span class="nav-icon">♧</span> Customers <span class="nav-count">3</span></a>
+        <a class="nav-item" href="#reports"><span class="nav-icon">▤</span> Reports</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><strong>Need a hand?</strong><p>Ask BoliBook anything about your shop.</p><button id="askButton" class="text-button">Ask a question <span>↗</span></button></div>
+        <a class="profile" href="#profile"><div class="profile-avatar">RS</div><div><strong>Rajesh Sharma</strong><small>Shop owner</small></div><span class="chevron">···</span></a>
+      </div>
+    </aside>
+
+    <main id="overview" class="main-content">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div><div class="top-actions"><span class="today-pill"><span class="live-dot"></span> Today, <span id="todayLabel"></span></span><button class="icon-button" aria-label="Notifications">♧<i></i></button></div></header>
+      <section class="welcome-row"><div><p class="eyebrow">SUNDAY, NOVEMBER 29</p><h1>Good morning, Rajesh <span class="wave">✳</span></h1><p class="subheading">Here's how your shop is doing today.</p></div><button class="primary-button" id="addTop"><span>＋</span> Add entry</button></section>
+
+      <section class="metrics-grid" aria-label="Today's business summary">
+        <article class="metric-card sales-card"><div class="metric-top"><span class="metric-label">Today's sales</span><span class="metric-icon mint">↗</span></div><div class="metric-value" id="salesValue">₹12,450</div><div class="metric-foot"><span class="trend up">↗ 12.8%</span><span>vs. yesterday</span></div><div class="sparkline"><svg viewBox="0 0 180 42" preserveAspectRatio="none"><path d="M0 34 C16 31 18 26 34 29 S53 20 68 25 S86 17 101 21 S118 10 133 16 S153 4 163 11 S175 3 180 5"/></svg></div></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-label">Purchases</span><span class="metric-icon lavender">↙</span></div><div class="metric-value" id="purchaseValue">₹4,280</div><div class="metric-foot"><span class="trend neutral">↔ 2.4%</span><span>vs. yesterday</span></div><div class="mini-bars"><i style="height:30%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:64%"></i><i style="height:40%"></i><i style="height:74%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:75%"></i><i style="height:48%"></i><i class="bar-current" style="height:100%"></i></div></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-label">Expenses</span><span class="metric-icon peach">−</span></div><div class="metric-value" id="expenseValue">₹1,150</div><div class="metric-foot"><span class="trend down">↘ 8.2%</span><span>vs. yesterday</span></div><div class="expense-track"><span></span></div><div class="expense-legend"><span><i></i> Shop expenses</span><b>₹1,150</b></div></article>
+        <article class="metric-card credit-card"><div class="metric-top"><span class="metric-label">Credit given</span><span class="metric-icon yellow">◷</span></div><div class="metric-value" id="creditValue">₹2,300</div><div class="metric-foot"><span class="credit-customers">From 4 customers</span><a href="#customers">View khata ↗</a></div><div class="credit-people"><span>PK</span><span>AM</span><span>+2</span><small>Pending collection</small></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel transactions-panel" id="transactions"><div class="panel-heading"><div><h2>Recent entries</h2><p>Your shop activity, all in one place.</p></div><button class="link-button" id="seeAll">See all <span>↗</span></button></div><div class="table-wrap"><table><thead><tr><th>ENTRY</th><th>TYPE</th><th>AMOUNT</th><th>TIME</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table><div class="empty-state" id="emptyState" hidden><div>◌</div><strong>No entries yet</strong><span>Add your first shop transaction by voice or text.</span></div></div></article>
+        <article class="panel voice-panel"><div class="voice-heading"><div class="voice-spark">✦</div><div><h2>Talk to BoliBook</h2><p>Your shop assistant understands you.</p></div><span class="online-status"><i></i> Ready</span></div><div class="voice-orb-wrap"><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><button class="voice-orb" id="micButton" aria-label="Start voice entry"><span class="mic-icon">♩</span></button></div><p class="voice-prompt" id="voicePrompt">Tap to speak your entry</p><p class="voice-hint">Try saying something like</p><button class="example-phrase" id="examplePhrase">“Aaj 2,000 ki sales hui.”</button><form id="entryForm" class="entry-form"><label for="entryInput">Or type / use Wispr Flow</label><div class="input-wrap"><input id="entryInput" autocomplete="off" placeholder="Describe a sale, purchase, or udhaar…" /><button type="submit" aria-label="Review entry">↗</button></div></form><div class="language-row"><span>◉</span> Listening in <select id="languageSelect" aria-label="Speech recognition language"><option value="hi-IN">Hindi + Hinglish</option><option value="gu-IN">Gujarati</option><option value="en-IN">English (India)</option></select><span class="language-note">You can mix languages</span></div></article>
+      </section>
+      <footer class="footer"><span>Made for the people who keep India running <span class="heart">♥</span></span><span>Data saved on this device <i class="secure-dot"></i></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="reviewModal" hidden><section class="review-modal" role="dialog" aria-modal="true" aria-labelledby="reviewTitle"><button class="modal-close" id="closeModal" aria-label="Close">×</button><div class="modal-icon">✦</div><p class="eyebrow">I HEARD YOU SAY</p><h2 id="reviewTitle">Let's check this entry</h2><p class="heard-text" id="heardText"></p><div class="parsed-card"><div class="parsed-top"><span id="parsedTypeIcon">↗</span><span id="parsedType">Sale</span><strong id="parsedAmount">₹0</strong></div><div class="parsed-details"><span>Details</span><b id="parsedDetails">—</b></div><div class="parsed-details"><span>Customer</span><b id="parsedCustomer">—</b></div></div><p class="review-note" id="reviewNote">Check the details before saving to your books.</p><div class="modal-actions"><button class="secondary-button" id="editEntry">Edit words</button><button class="primary-button" id="saveEntry">Looks right, save <span>✓</span></button></div></section></div>
+  <div class="toast" id="toast" role="status"><span>✓</span><div><strong>Entry saved</strong><small id="toastText">Added to today's books.</small></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
